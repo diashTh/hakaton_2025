@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cm683pinq55nf"
+path="res://.godot/imported/sound when player arrived to seller.mp3-8412e08ca869b8f5502f77fb9890e849.mp3str"
+
+[deps]
+
+source_file="res://assets/Music/sound when player arrived to seller.mp3"
+dest_files=["res://.godot/imported/sound when player arrived to seller.mp3-8412e08ca869b8f5502f77fb9890e849.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
