@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://budkwlb44b8vi"]
-
-[node name="Node2D" type="Node2D"]
-position = Vector2(573, 334)
-
-[node name="TileMap" type="TileMap" parent="."]
-format = 2

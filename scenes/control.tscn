@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://cfupa8vd27dy0"]
+
+[ext_resource type="Script" uid="uid://ch421fw0dwa6b" path="res://scripts/control.gd" id="1_r67kn"]
+[ext_resource type="AudioStream" uid="uid://d3gj1yiqmdnrj" path="res://assets/sound/river.mp3" id="2_8n18e"]
+[ext_resource type="AudioStream" uid="uid://c1om78gm4cghe" path="res://assets/sound/spinning.mp3" id="3_tjwpk"]
+[ext_resource type="Texture2D" uid="uid://da248sbno5eqk" path="res://assets/sprites/lake.png" id="4_8n18e"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_r67kn")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_8n18e")
+autoplay = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_tjwpk")
+autoplay = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 2030.0
+offset_bottom = 829.0
+texture = ExtResource("4_8n18e")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CaseLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="TimeLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="ResultLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="FishCounterLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="CoinsLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="ClickButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="CaseButtons" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2

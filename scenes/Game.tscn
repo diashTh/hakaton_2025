@@ -1,0 +1,112 @@
+[gd_scene load_steps=16 format=3 uid="uid://bk16ghw65ndpy"]
+
+[ext_resource type="Texture2D" uid="uid://b3m5s3qtt2bqw" path="res://assets/sprites/full_nature.png" id="1_qbsmt"]
+[ext_resource type="AudioStream" uid="uid://d3gj1yiqmdnrj" path="res://assets/sound/river.mp3" id="3_cpr0p"]
+[ext_resource type="Script" uid="uid://cb7ohhy868ivc" path="res://scripts/main.gd" id="4_78awf"]
+[ext_resource type="PackedScene" uid="uid://c8xlbipgv2y62" path="res://scenes/player.tscn" id="4_kiw3p"]
+[ext_resource type="AudioStream" uid="uid://ct7tfrdckim3o" path="res://assets/sound/dialog.mp3" id="5_aug50"]
+[ext_resource type="AudioStream" uid="uid://cm683pinq55nf" path="res://assets/sound/seller.mp3" id="6_kiw3p"]
+[ext_resource type="Texture2D" uid="uid://c4horhvkamkmh" path="res://assets/sprites/Megaladon.png" id="7_mcffj"]
+[ext_resource type="Texture2D" uid="uid://bv03ixk615nlh" path="res://assets/sprites/Lesh.png" id="8_2rd6h"]
+[ext_resource type="Texture2D" uid="uid://ds7nkf82md5fg" path="res://assets/sprites/Som.png" id="9_7ua8r"]
+[ext_resource type="Texture2D" uid="uid://ce46xjb1khk1x" path="res://assets/sprites/Tilapila.png" id="10_r7sob"]
+[ext_resource type="Texture2D" uid="uid://digfdyne5bv5g" path="res://assets/sprites/Karp.png" id="11_y5y3l"]
+[ext_resource type="Texture2D" uid="uid://dgaouikijfile" path="res://assets/sprites/Klovn.png" id="12_vjgi4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cpr0p"]
+size = Vector2(20, 353)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78awf"]
+size = Vector2(20, 212)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t88pq"]
+size = Vector2(941.75, 20)
+
+[node name="main_scene" type="Node2D"]
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = -56.0
+offset_top = 96.0
+offset_right = 1396.0
+offset_bottom = 696.0
+texture = ExtResource("1_qbsmt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(905, 352)
+shape = SubResource("RectangleShape2D_cpr0p")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-48, 387)
+shape = SubResource("RectangleShape2D_78awf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(432, 485)
+shape = SubResource("RectangleShape2D_t88pq")
+
+[node name="Player" parent="." instance=ExtResource("4_kiw3p")]
+position = Vector2(439, 409)
+
+[node name="Camera2D2" type="Camera2D" parent="Player"]
+zoom = Vector2(1.7, 1.7)
+limit_left = -61
+limit_top = -10000009
+limit_right = 9999989
+limit_bottom = 9999991
+
+[node name="ResultLabel" type="Label" parent="Player/Camera2D2"]
+offset_left = 85.0
+offset_top = -150.0
+offset_right = 125.0
+offset_bottom = -127.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_cpr0p")
+autoplay = true
+
+[node name="sell" type="Button" parent="."]
+offset_left = 123.0
+offset_top = 417.0
+offset_right = 166.0
+offset_bottom = 452.0
+script = ExtResource("4_78awf")
+
+[node name="update" type="Button" parent="."]
+offset_left = 121.0
+offset_top = 458.0
+offset_right = 166.0
+offset_bottom = 493.0
+
+[node name="DialogSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_aug50")
+
+[node name="SellerSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_kiw3p")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 459.0
+offset_top = 120.0
+offset_right = 587.0
+offset_bottom = 248.0
+texture = ExtResource("7_mcffj")
+
+[node name="Lesh" type="Sprite2D" parent="."]
+position = Vector2(16, 196)
+texture = ExtResource("8_2rd6h")
+
+[node name="Som" type="Sprite2D" parent="."]
+position = Vector2(418, 184)
+texture = ExtResource("9_7ua8r")
+
+[node name="Tilapila" type="Sprite2D" parent="."]
+position = Vector2(193, 186)
+texture = ExtResource("10_r7sob")
+
+[node name="Karp" type="Sprite2D" parent="."]
+position = Vector2(309, 166)
+texture = ExtResource("11_y5y3l")
+
+[node name="Klovn" type="Sprite2D" parent="."]
+position = Vector2(89, 185)
+texture = ExtResource("12_vjgi4")

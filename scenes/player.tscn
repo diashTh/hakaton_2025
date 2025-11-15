@@ -1,0 +1,222 @@
+[gd_scene load_steps=20 format=3 uid="uid://c8xlbipgv2y62"]
+
+[ext_resource type="Texture2D" uid="uid://bjf46v68xw11k" path="res://assets/sprites/fishing.png" id="2_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://cwfx8n4idn7ld" path="res://assets/sprites/walk.png" id="2_rkbax"]
+[ext_resource type="AudioStream" uid="uid://m3ou3o66rqa0" path="res://assets/sound/zabros.mp3" id="3_qhqgy"]
+
+[sub_resource type="GDScript" id="GDScript_rkbax"]
+script/source = "extends CharacterBody2D
+
+@onready var animated_sprite = $AnimatedSprite2D
+@onready var fishing_sound = $FishingSound  
+
+var is_fishing = false
+var fishing_animation_finished = false
+
+func _physics_process(delta):
+	handle_movement(delta)  
+	update_animation()
+	move_and_slide()
+
+func _input(event):
+	# Проверяем нажатие клавиши F
+	if event is InputEventKey and event.pressed and event.keycode == KEY_F and not is_fishing:
+		start_fishing()
+	
+	# Выход из рыбалки при нажатии любой клавиши движения
+	if is_fishing and (event.is_action_pressed(\"ui_left\") or event.is_action_pressed(\"ui_right\") or event.is_action_pressed(\"ui_up\") or event.is_action_pressed(\"ui_down\")):
+		stop_fishing()
+
+func handle_movement(delta): 
+	# Если рыбалка - блокируем движение
+	if is_fishing:
+		velocity.x = 0
+		velocity.y = 0
+	else:
+		var horizontal_input = Input.get_action_strength(\"ui_right\") - Input.get_action_strength(\"ui_left\")
+		velocity.x = horizontal_input * 200
+		velocity.y += 980 * delta
+
+func update_animation():
+	if is_fishing:
+		if not fishing_animation_finished:
+			# Запускаем анимацию рыбалки
+			animated_sprite.play(\"fishing\")
+			# Ждем когда дойдем до второго кадра
+			if animated_sprite.animation == \"fishing\" and animated_sprite.frame >= 1:
+				# Останавливаем на втором кадре
+				animated_sprite.stop()
+				animated_sprite.frame = 2  # Второй кадр (индексация с 0)
+				fishing_animation_finished = true
+	else:
+		fishing_animation_finished = false
+		if velocity.x > 0:
+			animated_sprite.play(\"walk_on_right\")
+		elif velocity.x < 0:
+			animated_sprite.play(\"walk_on_left\")
+		else:
+			animated_sprite.play(\"stay\")
+
+func start_fishing():
+	is_fishing = true
+	fishing_animation_finished = false
+	play_fishing_sound()
+	# Запускаем таймер для открытия сцены через 2 секунды
+	await get_tree().create_timer(2.0).timeout
+	open_control_scene()
+
+func stop_fishing():
+	is_fishing = false
+	fishing_animation_finished = false
+	# Возобновляем нормальные анимации
+	update_animation()
+
+func play_fishing_sound():
+	# Загружаем звуковой файл
+	var sound_effect = load(\"res://assets/sound/zabros.mp3\")
+	if sound_effect:
+		fishing_sound.stream = sound_effect
+		fishing_sound.play()
+
+func open_control_scene():
+	# Загружаем и открываем сцену control
+	var control_scene = load(\"res://scenes/control.tscn\")
+	if control_scene:
+		get_tree().change_scene_to_packed(control_scene)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqap4"]
+size = Vector2(78, 99)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("2_g1dw6")
+region = Rect2(0, 0, 200, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("2_g1dw6")
+region = Rect2(0, 91, 200, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("2_g1dw6")
+region = Rect2(0, 182, 200, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1dw6"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(0, 0, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw30f"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(66, 0, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjkh3"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(132, 130, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6k8r"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(66, 130, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boad6"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(132, 130, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(0, 130, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(0, 65, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t03j"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(66, 65, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ieo8"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(0, 65, 66, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebec5"]
+atlas = ExtResource("2_rkbax")
+region = Rect2(132, 65, 66, 65)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g6k8r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}],
+"loop": true,
+"name": &"fishing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g1dw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw30f")
+}],
+"loop": true,
+"name": &"stay",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjkh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6k8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boad6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgyib")
+}],
+"loop": true,
+"name": &"walk_on_left",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hg6s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t03j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ieo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebec5")
+}],
+"loop": true,
+"name": &"walk_on_right",
+"speed": 6.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+script = SubResource("GDScript_rkbax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 14.5)
+shape = SubResource("RectangleShape2D_pqap4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-6, -1.9999971)
+scale = Vector2(1.7, 1.7)
+sprite_frames = SubResource("SpriteFrames_g6k8r")
+animation = &"fishing"
+autoplay = "stay"
+frame_progress = 0.18370467
+offset = Vector2(-2, 7)
+
+[node name="FishingSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_qhqgy")
